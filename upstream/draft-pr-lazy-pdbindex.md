@@ -91,3 +91,9 @@ RSS difference was negligible (+0.03 GB, single-point cross-run comparison).
 
 Links: `SUMMARY-32gbfit.md` (derivation, 64 GB bed) + `realbed/` (32 GB validation) in the
 companion repro repo: https://github.com/cherleey/lldb-ue-pdb-repro
+
+## AI tool use disclosure
+Assisted-by: Claude (Anthropic). The diagnosis harnesses, measurements, the patch itself and this
+description were produced with substantial AI assistance; the contributor reviewed the code and
+validated the measurements, and takes full responsibility for the contribution per the
+[LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html).
