@@ -1,7 +1,7 @@
 <!-- DRAFT — LLVM pull request. Verify against the live llvm-project PR template / developer policy
      (https://llvm.org/docs/GitHub.html, https://llvm.org/docs/Contributing.html) before submitting.
      LLVM squash-merges: the PR title below becomes the final commit title (<=72 chars), and this
-     description becomes the final commit message. Not yet submitted. -->
+     description becomes the final commit message. SUBMITTED 2026-07-22 as llvm/llvm-project#211178. -->
 
 # [lldb][SymbolFile] Defer PDB/SymbolFile creation until on-demand hydration (Windows/NativePDB)
 
