@@ -1,0 +1,76 @@
+{
+  "gate": "H17-b-niagara-attach-wedge-mechanism",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 55,
+  "guard_gb": 2.0,
+  "purpose": "Niagara-open attach wedge 재현 + H9 계측 → launch wedge(H8/H9)와 동일 기전인지 판별",
+  "h9_reference_pattern": {
+    "lldb_debug_loop": "thread parked at ntdll!NtWaitForDebugEvent (idle)",
+    "editor_waitreason": "Suspended=0, all self-Wait (UserRequest/ExecutionDelay)",
+    "exceptions": "round-trip resolved (waiting==got)"
+  },
+  "checks": {
+    "attach_healthy": {
+      "pass": true,
+      "detail": ""
+    },
+    "wedge_reproduced": {
+      "pass": false,
+      "detail": "no wedge (max_gap=0.0s)"
+    },
+    "survives_detach": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "evidence": {
+    "launched_pid": 12448,
+    "attach_duration_s": 110.5,
+    "lldb_dap_pid": 35452,
+    "counter_at_attach": "30",
+    "tick_at_flag": 29,
+    "editor_rss_at_flag_gb": 3.45,
+    "lldb_rss_at_flag_gb": 6.76,
+    "max_tick_stall_at_detect_s": 0.0,
+    "tick_at_wedge": 122,
+    "driver_status_at_wedge": [
+      "1784659730.9 H17 driver registered (waiting for attach_done.flag)",
+      "1784659862.1 ATTACH_DETECTED scenarios begin",
+      "1784659865.6 open_H17_Niagara ACTION_OK (create+open_editor)",
+      "1784659876.4 open_blueprint ACTION_OK",
+      "1784659887.1 full_play ACTION_OK (console PlayInEditor)",
+      "1784659917.1 pie_stop OK (editor_request_end_play)",
+      "1784659922.1 pie_simulate ACTION_OK"
+    ],
+    "detach_ok": true,
+    "tick_recovered_after_detach": true,
+    "tick_after_detach_delta": 10,
+    "min_avail_phys_gb": 6.88,
+    "peak_lldb_rss_gb": 6.76,
+    "guard_killed": false
+  },
+  "errors": [],
+  "summary": {
+    "attach_duration_s": 110.5,
+    "wedge_reproduced": false,
+    "wedge_detail": "no wedge (max_gap=0.0s)",
+    "tick_at_flag": 29,
+    "tick_at_wedge": 122,
+    "tick_recovered_during_hold": null,
+    "tick_recovered_after_detach": true,
+    "survives_detach": true,
+    "lldb_dap_pid": 35452,
+    "min_avail_phys_gb": 6.88,
+    "driver_status_at_wedge": [
+      "1784659730.9 H17 driver registered (waiting for attach_done.flag)",
+      "1784659862.1 ATTACH_DETECTED scenarios begin",
+      "1784659865.6 open_H17_Niagara ACTION_OK (create+open_editor)",
+      "1784659876.4 open_blueprint ACTION_OK",
+      "1784659887.1 full_play ACTION_OK (console PlayInEditor)",
+      "1784659917.1 pie_stop OK (editor_request_end_play)",
+      "1784659922.1 pie_simulate ACTION_OK"
+    ],
+    "errors": [],
+    "note": "기전 판정(NtWaitForDebugEvent idle·Suspended0·예외해소 vs 별개)은 orchestrator cdb/WaitReason 산출물 + realbed_h17b_windows.txt 로 — 리드 판정"
+  }
+}

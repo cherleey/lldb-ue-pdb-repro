@@ -1,0 +1,9 @@
+﻿{
+    "probe":  "H7-cdb-launch",
+    "tick_reached_s":  15.1,
+    "editor_first_seen_s":  5,
+    "peak_ue_rss_gb":  2.67,
+    "min_avail_gb":  16.96,
+    "samples":  6,
+    "timeout_s":  600
+}

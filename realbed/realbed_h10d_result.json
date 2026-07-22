@@ -1,0 +1,50 @@
+{
+  "gate": "H10d-run1-disconnect-repro",
+  "presoak_s": 300,
+  "disc_timeout": 150,
+  "evidence": {
+    "launched_pid": 31328,
+    "attach_duration_s": 124.2,
+    "tick_before": 506,
+    "disconnect_success": true,
+    "disconnect_duration_s": 0.1,
+    "lldbdap_alive_after_disconnect": true,
+    "post_detach_obs": [
+      {
+        "dt": 0.0,
+        "alive": true,
+        "tick": 508
+      },
+      {
+        "dt": 5.1,
+        "alive": true,
+        "tick": 516
+      },
+      {
+        "dt": 10.3,
+        "alive": true,
+        "tick": 523
+      },
+      {
+        "dt": 15.4,
+        "alive": true,
+        "tick": 531
+      },
+      {
+        "dt": 20.6,
+        "alive": true,
+        "tick": 539
+      },
+      {
+        "dt": 25.7,
+        "alive": true,
+        "tick": 546
+      }
+    ],
+    "tick_after": 546,
+    "tick_advanced": true,
+    "editor_alive_after": true
+  },
+  "errors": [],
+  "verdict": "run1 이상 미재현: disconnect 0.1s(≤30s)+에디터 tick 506->546 → run1 >30s 는 probe 아티팩트(30s 과소+force-kill), lldb 정상(a)"
+}

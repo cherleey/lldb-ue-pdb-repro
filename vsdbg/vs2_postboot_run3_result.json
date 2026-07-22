@@ -1,0 +1,99 @@
+﻿{
+    "outcome":  "PASS",
+    "probe":  "vs2_devenv_dte_attach",
+    "steps":  [
+                  {
+                      "ok":  true,
+                      "t":  0.2,
+                      "name":  "devenv_spawn",
+                      "pid":  33776
+                  },
+                  {
+                      "ok":  true,
+                      "t":  2.3,
+                      "name":  "dte_acquired"
+                  },
+                  {
+                      "ok":  true,
+                      "t":  12.3,
+                      "name":  "devenv_idle_rss",
+                      "idle_ws_gb":  0.535
+                  },
+                  {
+                      "ok":  true,
+                      "t":  12.3,
+                      "name":  "ue_spawn",
+                      "pid":  27256
+                  },
+                  {
+                      "ok":  true,
+                      "t":  23.4,
+                      "name":  "boot_tick_detected",
+                      "t_boot_s":  23.4
+                  },
+                  {
+                      "ok":  true,
+                      "t":  24.1,
+                      "name":  "target_found",
+                      "t_since_spawn_s":  0.6
+                  },
+                  {
+                      "ok":  true,
+                      "t":  24.6,
+                      "name":  "attach_native_auto",
+                      "attach_s":  0.5
+                  },
+                  {
+                      "ok":  true,
+                      "t":  25.3,
+                      "name":  "bp_add",
+                      "line":  55
+                  },
+                  {
+                      "ok":  true,
+                      "t":  31.8,
+                      "name":  "bp_hit_1",
+                      "attach_to_hit_s":  8.3
+                  },
+                  {
+                      "Note":  "{...}|valid=True",
+                      "t":  32.5,
+                      "ok":  true,
+                      "name":  "frame_vars",
+                      "S.Y":  "13.500000000000000|valid=True",
+                      "Counter":  "9|valid=True",
+                      "Doubled":  "-1996240264|valid=True"
+                  },
+                  {
+                      "ok":  true,
+                      "t":  33.1,
+                      "name":  "bp_hit_2"
+                  },
+                  {
+                      "ok":  true,
+                      "t":  53.1,
+                      "name":  "bp_clear",
+                      "remaining":  0
+                  },
+                  {
+                      "ok":  true,
+                      "t":  53.2,
+                      "name":  "detach_all",
+                      "detach_s":  0.1
+                  },
+                  {
+                      "ok":  true,
+                      "t":  53.2,
+                      "name":  "devenv_rss_after",
+                      "delta_vs_idle_gb":  5.696,
+                      "ws_gb":  6.231
+                  },
+                  {
+                      "ok":  true,
+                      "t":  61.3,
+                      "name":  "ue_survives_detach",
+                      "ticks_before":  10,
+                      "ticks_after":  26
+                  }
+              ]
+}

@@ -1,0 +1,44 @@
+{
+  "gate": "H18-cold-start-to-first-bphit",
+  "run": "run2",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 55,
+  "prefixed_line": "total<=300s + hit + smoke = 판정조건2 실질등가 / >300s = 경계",
+  "checks": {
+    "bp_hit": {
+      "pass": true
+    },
+    "counter_readable": {
+      "pass": true
+    },
+    "stack_TickProbe": {
+      "pass": true
+    },
+    "step_advances": {
+      "pass": true
+    }
+  },
+  "evidence": {
+    "launched_pid": 2868,
+    "t_boot_detected_s": 17.5,
+    "attach_duration_s": 88.6,
+    "total_cold_to_first_hit_s": 106.9,
+    "t_first_hit_after_attachready_s": 0.6,
+    "counter_at_hit": "9",
+    "stack_top": [
+      "bool FAdePocModule::TickProbe(float)",
+      "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const",
+      "`FTSTicker::FElement::FElement'::`1'::<lambda_29_>::operator()"
+    ],
+    "step": {
+      "before": 55,
+      "after": 56
+    },
+    "detach_ok": true,
+    "editor_alive_after": true,
+    "smoke_pass": true,
+    "min_avail_phys_gb": 6.42
+  },
+  "errors": [],
+  "verdict": "★판정조건2 실질 등가 충족: cold→첫 hit 106.9s(≤300)+hit+스모크4/4 (attach 하이브리드)"
+}

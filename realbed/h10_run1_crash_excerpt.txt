@@ -1,0 +1,76 @@
+================================================================================
+H10 run1 — liblldb AV crash-on-disconnect (0xC0000005) — UPSTREAM EVIDENCE EXCERPT
+================================================================================
+Source: realbed_h10_log.txt (DAP transcript, patched lldb-dap 22.1.8 rev ca7933e47,
+        D:\llvm-rnd\build\bin\liblldb.dll, PYTHON=OFF/LUA=OFF).
+Context: cycle 1 = attach to full-GUI UnrealEditor.exe (pid 26176, AdePoc, UE 5.8 engine
+        symbols) → 5 bp hits → 25min idle soak → re-set bp → 3 post-soak bp hits → disconnect
+        (terminateDebuggee=false, breakpoint STILL SET). Intermittent: this AV occurred 1/6
+        detach attempts (NOT reproduced in H10b x3, H10c, H10d).
+Finding (judge-confirmed, ground-truth re-verified): the disconnect request (seq 41) did not
+        time out or hang — liblldb CRASHED with an access violation inside its own code during
+        detach; the LLVM crash handler printed the backtrace to the DAP console and NO response
+        for request_seq 41 was ever emitted. The subsequent probe force-kill of the (already
+        crashed) lldb-dap left the breakpoint int3 un-restored → editor crashed on next tick
+        (cycle 2, exitCode 3).
+
+--------------------------------------------------------------------------------
+REGION A — the crash (realbed_h10_log.txt ~lines 2301-2327)
+--------------------------------------------------------------------------------
+[2301] >> seq 40  request  continue {threadId: 12464}          (last post-soak continue; bp set)
+[2302] << seq 2259 response continue success=true
+[2303] >> seq 41  request  disconnect {terminateDebuggee: false}
+[2304] << seq 2260 event    continued {allThreadsContinued: true, threadId: 12464}
+[2305] << seq 2261 console  "PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace."
+[2306] << seq 2262 console  "Exception Code: 0xC0000005"
+[2307] << seq 2263 console  "0x00007FFF488A3C07"
+[2308] << seq 2264 console  ", D:\llvm-rnd\build\bin\liblldb.dll(0x00007FFF48470000) + 0x433C07 byte(s), ?SetWatchpointTypeWrite@SBWatchpointOptions@lldb@@QEAAXW4WatchpointWriteType@2@@Z() + 0x242237 byte(s)"
+[2309] << seq 2265 console  "0x00007FFF4886E86C, D:\llvm-rnd\build\bin\liblldb.dll(0x00007FFF48470000) + 0x3FE86C byte(s)"
+[2310] << seq 2266 console  ", ?SetWatchpointTypeWrite@SBWatchpointOptions@lldb@@QEAAXW4WatchpointWriteType@2@@Z() + 0x20CE9C byte(s)"
+[2311] << seq 2267 console  "0x00007FFF48877AF1, D:\llvm-rnd\build\bin\liblldb.dll(0x00007FFF48470000) + 0x407AF1 byte(s)"
+[2312] << seq 2268 console  ", ?SetWatchpointTypeWrite@SBWatchpointOptions@lldb@@QEAAXW4WatchpointWriteType@2@@Z() + 0x216121 byte(s)"
+[2313-2314] << liblldb.dll + 0x3F643B, ...SetWatchpointTypeWrite + 0x204A6B
+[2315-2316] << liblldb.dll + 0x3EDC97, ...SetWatchpointTypeWrite + 0x1FC2C7
+[2317]      << liblldb.dll + 0x3E20AD, ...SetWatchpointTypeWrite + 0x1F06DD
+[2318]      << liblldb.dll + 0x3E945D, ...SetWatchpointTypeWrite + 0x1F7A8D
+[2319-2320] << liblldb.dll + 0x2E8BCE, ...SetWatchpointTypeWrite + 0xF71FE
+[2321-2322] << C:\WINDOWS\System32\ucrtbase.dll + 0x2CD30, wcsrchr() + 0x150
+[2323-2324] << C:\WINDOWS\System32\KERNEL32.DLL + 0x2E957, BaseThreadInitThunk() + 0x17
+[2325-2326] << C:\WINDOWS\SYSTEM32\ntdll.dll + 0xAAD6C, RtlUserThreadStart() + 0x2C
+[2327]  (probe log) cycle 1: attach=True dur=84.2s hits=5 soak=1502.5s creep=0.0% min_avail=5.73 survives=True
+
+NOTE: all crash frames resolve to liblldb.dll+offset; `SetWatchpointTypeWrite` is merely the
+nearest EXPORTED symbol (Release build, no liblldb.pdb) — the large offsets indicate internal
+functions. The ucrtbase!wcsrchr frame suggests a wide-string/path operation during detach
+(candidate: symbol-file path handling while removing breakpoint sites). NO "disconnect" response
+(request_seq 41) appears anywhere after this — the adapter process died on the crash.
+
+--------------------------------------------------------------------------------
+REGION B — consequence: cycle 2 re-attach then editor dies (realbed_h10_log.txt ~lines 4531-4550)
+--------------------------------------------------------------------------------
+[4531] >> seq 4  request  configurationDone
+[4535] << seq 2202 console  "Attached to process 26176."      (cycle 2 re-attach SUCCEEDS)
+[4538] << seq 2205 response attach success=true
+[4540] << seq 2207 event    breakpoint {id:1, line:55, verified:true}
+[4541] << seq 2208 console  "Process 26176 exited with status = 3 (0x00000003)"
+[4542] << seq 2209 event    exited {exitCode: 3}
+[4543] << seq 2210 event    terminated (+ lldb statistics)
+[4550] (probe log) cycle 2: attach=True dur=79.5s hits=0 soak=0.2s creep=None% survives=False
+
+NOTE: the editor (26176) had an orphaned int3 patched at AdePoc.cpp:55 (left by the crashed
+cycle-1 lldb-dap that never completed DisableAllBreakpointSites). On the next TickProbe execution
+it hit the un-owned int3 → exitCode 3 → pid gone (+ CrashReportClientEditor). This is the
+secondary amplification, NOT the root cause; the root cause is REGION A.
+
+--------------------------------------------------------------------------------
+Attribution split (judge-confirmed):
+  - lldb side: intermittent liblldb access-violation crash triggered by disconnect(terminate=false)
+    after an attached session with an active bp — a genuine lldb-dap/liblldb defect (1/6, trigger
+    unknown, not reproduced in 5 clean retries). Upstream report candidate #3.
+  - probe side (secondary): 30s response wait mis-judged as timeout, force-kill of the crashed
+    adapter, and not clearing the bp before disconnect — together turned the crash into an editor
+    kill. Mitigations: clear bp before disconnect, raise disconnect timeout, treat crash-handler
+    console output as a fatal signal.
+Clean detach in all other runs (H10b x3, H10c, H10d) = 0.1s, int3 functionally restored, editor
+survives — see realbed_h10{b,c,d}_result.json.
+================================================================================

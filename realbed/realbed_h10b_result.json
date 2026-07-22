@@ -1,0 +1,296 @@
+{
+  "gate": "H10-attach-soak-detach",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 55,
+  "params": {
+    "cycles": 3,
+    "bp_hits": 5,
+    "soak_c1_s": 180,
+    "soak_other_s": 180,
+    "guard_gb": 2.0
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "attach_success": true,
+      "attach_duration_s": 82.9,
+      "bp_hits": [
+        {
+          "hit": 1,
+          "counter": "36",
+          "num_ok": true,
+          "incremented": false,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 2,
+          "counter": "37",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 3,
+          "counter": "38",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 4,
+          "counter": "39",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 5,
+          "counter": "40",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        }
+      ],
+      "soak_s": 183.7,
+      "soak_pumped": 0,
+      "soak_lldb_rss_start": 6.76,
+      "soak_lldb_rss_end": 6.76,
+      "soak_lldb_rss_max": 6.76,
+      "soak_creep_pct": 0.0,
+      "soak_min_avail": 6.5,
+      "post_soak_bp_hits": [
+        {
+          "hit": 1,
+          "counter": "317",
+          "num_ok": true
+        },
+        {
+          "hit": 2,
+          "counter": "318",
+          "num_ok": true
+        },
+        {
+          "hit": 3,
+          "counter": "319",
+          "num_ok": true
+        }
+      ],
+      "detach_ok": true,
+      "detach_duration_s": 0.1,
+      "survives_detach": true,
+      "note": "",
+      "soak_note": "ok"
+    },
+    {
+      "cycle": 2,
+      "attach_success": true,
+      "attach_duration_s": 87.2,
+      "bp_hits": [
+        {
+          "hit": 1,
+          "counter": "347",
+          "num_ok": true,
+          "incremented": false,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 2,
+          "counter": "348",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 3,
+          "counter": "349",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 4,
+          "counter": "350",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 5,
+          "counter": "351",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        }
+      ],
+      "soak_s": 183.9,
+      "soak_pumped": 0,
+      "soak_lldb_rss_start": 6.76,
+      "soak_lldb_rss_end": 6.76,
+      "soak_lldb_rss_max": 6.76,
+      "soak_creep_pct": 0.0,
+      "soak_min_avail": 6.5,
+      "post_soak_bp_hits": [
+        {
+          "hit": 1,
+          "counter": "628",
+          "num_ok": true
+        },
+        {
+          "hit": 2,
+          "counter": "629",
+          "num_ok": true
+        },
+        {
+          "hit": 3,
+          "counter": "630",
+          "num_ok": true
+        }
+      ],
+      "detach_ok": true,
+      "detach_duration_s": 0.1,
+      "survives_detach": true,
+      "note": "",
+      "soak_note": "ok"
+    },
+    {
+      "cycle": 3,
+      "attach_success": true,
+      "attach_duration_s": 84.3,
+      "bp_hits": [
+        {
+          "hit": 1,
+          "counter": "658",
+          "num_ok": true,
+          "incremented": false,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 2,
+          "counter": "659",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 3,
+          "counter": "660",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 4,
+          "counter": "661",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        },
+        {
+          "hit": 5,
+          "counter": "662",
+          "num_ok": true,
+          "incremented": true,
+          "top": [
+            "bool FAdePocModule::TickProbe(float)",
+            "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const"
+          ]
+        }
+      ],
+      "soak_s": 183.6,
+      "soak_pumped": 0,
+      "soak_lldb_rss_start": 6.76,
+      "soak_lldb_rss_end": 6.76,
+      "soak_lldb_rss_max": 6.76,
+      "soak_creep_pct": 0.0,
+      "soak_min_avail": 6.62,
+      "post_soak_bp_hits": [
+        {
+          "hit": 1,
+          "counter": "938",
+          "num_ok": true
+        },
+        {
+          "hit": 2,
+          "counter": "939",
+          "num_ok": true
+        },
+        {
+          "hit": 3,
+          "counter": "940",
+          "num_ok": true
+        }
+      ],
+      "detach_ok": true,
+      "detach_duration_s": 0.1,
+      "survives_detach": true,
+      "note": "",
+      "soak_note": "ok"
+    }
+  ],
+  "evidence": {
+    "launched_pid": 33964,
+    "ticking": true,
+    "ticking_at_s": 15.9,
+    "editor_rss_preattach_gb": 3.35,
+    "avail_preattach_gb": 15.87,
+    "min_avail_phys_gb": 6.5,
+    "peak_lldb_rss_gb": 6.76,
+    "peak_editor_rss_gb": 3.37,
+    "guard_killed": false,
+    "sample_count": 285
+  },
+  "errors": [],
+  "judgement": {
+    "detach_survivals": "3/3",
+    "detach_all_survive": true,
+    "bp_hits_total": 24,
+    "bp_hits_all_ok": true,
+    "max_soak_creep_pct": 0.0,
+    "creep_under_10": true,
+    "min_soak_avail_gb": 6.5,
+    "avail_over_2gb": true,
+    "verdict": "PASS"
+  }
+}

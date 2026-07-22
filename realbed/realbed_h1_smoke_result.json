@@ -1,0 +1,144 @@
+{
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 28,
+  "gates": {
+    "bp_hit": true,
+    "stack_names": true,
+    "locals_readable": true,
+    "stl_vector_native_render": true,
+    "step_advances": true
+  },
+  "evidence": {
+    "stack_top5": [
+      [
+        "int inner(int)",
+        28
+      ],
+      [
+        "int compute(int)",
+        33
+      ],
+      [
+        "main",
+        38
+      ],
+      [
+        "invoke_main",
+        288
+      ],
+      [
+        "__scrt_common_main_seh",
+        288
+      ]
+    ],
+    "locals": {
+      "seed": {
+        "value": "7",
+        "type": "int",
+        "nchild": 0
+      },
+      "label": {
+        "value": "\"inner-scope\"",
+        "type": "std::basic_string<char, std::char_traits<char>, std::allocator<char>>",
+        "nchild": 1
+      },
+      "_Mypair": {
+        "value": "std::_Compressed_pair<std::allocator<char>, std::_String_val<std::_Simple_types<char>>, 1>",
+        "type": "std::_Compressed_pair<std::allocator<char>, std::_String_val<std::_Simple_types<char>>, 1>",
+        "nchild": 1
+      },
+      "_Myval2": {
+        "value": "std::_String_val<std::_Simple_types<char>>",
+        "type": "std::_String_val<std::_Simple_types<char>>",
+        "nchild": 3
+      },
+      "_Bx": {
+        "value": "std::_String_val<std::_Simple_types<char> >::_Bxty",
+        "type": "std::_String_val<std::_Simple_types<char> >::_Bxty",
+        "nchild": 0
+      },
+      "_Mysize": {
+        "value": "11",
+        "type": "unsigned long long",
+        "nchild": 0
+      },
+      "_Myres": {
+        "value": "15",
+        "type": "unsigned long long",
+        "nchild": 0
+      },
+      "data": {
+        "value": "size=5",
+        "type": "std::vector<int, std::allocator<int>>",
+        "nchild": 5
+      },
+      "[0]": {
+        "value": "0",
+        "type": "int",
+        "nchild": 0
+      },
+      "[1]": {
+        "value": "7",
+        "type": "int",
+        "nchild": 0
+      },
+      "[2]": {
+        "value": "14",
+        "type": "int",
+        "nchild": 0
+      },
+      "[3]": {
+        "value": "21",
+        "type": "int",
+        "nchild": 0
+      },
+      "[4]": {
+        "value": "28",
+        "type": "int",
+        "nchild": 0
+      },
+      "p": {
+        "value": "Point",
+        "type": "Point",
+        "nchild": 2
+      },
+      "x": {
+        "value": "7",
+        "type": "int",
+        "nchild": 0
+      },
+      "y": {
+        "value": "10.5",
+        "type": "double",
+        "nchild": 0
+      },
+      "total": {
+        "value": "70",
+        "type": "int",
+        "nchild": 0
+      },
+      "result": {
+        "value": "476",
+        "type": "int",
+        "nchild": 0
+      }
+    },
+    "data_vector": {
+      "value": "size=5",
+      "type": "std::vector<int, std::allocator<int>>",
+      "elems": [
+        "0",
+        "7",
+        "14",
+        "21",
+        "28"
+      ]
+    },
+    "step": {
+      "before": 28,
+      "after": 29
+    }
+  },
+  "errors": [],
+  "overall_pass": true
+}

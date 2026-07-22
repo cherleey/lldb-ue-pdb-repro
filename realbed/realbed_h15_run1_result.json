@@ -1,0 +1,86 @@
+{
+  "gate": "H15-detach-AV-repro",
+  "run": "run1",
+  "presoak_s": 1500,
+  "disc_timeout": 150,
+  "crash_signatures": [
+    "PLEASE submit a bug report",
+    "Exception Code: 0xC0000005",
+    "crash backtrace",
+    "0xC0000005"
+  ],
+  "evidence": {
+    "launched_pid": 18776,
+    "attach_duration_s": 95.4,
+    "hits_pre_soak": 5,
+    "soak_actual_s": 1500,
+    "lldb_rss_soak_start_gb": 6.68,
+    "lldb_rss_soak_end_gb": 6.68,
+    "lldb_rss_creep_pct": 0.0,
+    "hits_post_soak": 3,
+    "tick_before": 2307,
+    "disconnect_success": true,
+    "disconnect_duration_s": 0.1,
+    "disconnect_terminated_by": "response",
+    "lldbdap_alive_after_disconnect": true,
+    "av_crash_detected": false,
+    "av_crash_hits": [],
+    "post_detach_obs": [
+      {
+        "dt": 0.0,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2312
+      },
+      {
+        "dt": 5.3,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2320
+      },
+      {
+        "dt": 10.5,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2328
+      },
+      {
+        "dt": 15.9,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2336
+      },
+      {
+        "dt": 21.2,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2344
+      },
+      {
+        "dt": 26.6,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2352
+      },
+      {
+        "dt": 31.9,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2360
+      },
+      {
+        "dt": 37.2,
+        "editor_alive": true,
+        "lldbdap_alive": false,
+        "tick": 2368
+      }
+    ],
+    "tick_after": 2368,
+    "tick_advanced": true,
+    "editor_alive_after": true,
+    "min_avail_phys_gb": 5.85,
+    "guard_killed": false
+  },
+  "errors": [],
+  "verdict": "AV 미재현·정상 detach: disc 0.1s(≤30s)·tick 2307->2368·int3 원복(기능적) — 재현율 갱신"
+}

@@ -1,0 +1,4 @@
+.time
+!runaway
+~*kn 80
+qd

@@ -1,0 +1,565 @@
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+   EnableRedirectToChakraJsProvider : false
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.015 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.016 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 30
+
+Microsoft (R) Windows Debugger Version 10.0.28000.2270 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+*** wait with pending attach
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*
+Symbol search path is: srv*
+Executable search path is: 
+WARNING: Process 17288 is not attached as a debuggee
+         The process can be examined but debug events will not be received
+.....................................
+(4388.2b7c): Wake debugger - code 80000007 (first chance)
+
++------------------------------------------------------------------------+
+| This target supports Hardware-enforced Stack Protection. A HW based    |
+| "Shadow Stack" may be available to assist in debugging and analysis.   |
+| See aka.ms/userhsp for more info.                                      |
+|                                                                        |
+| dps @ssp                                                               |
+|                                                                        |
++------------------------------------------------------------------------+
+
+ntdll!NtWaitForAlertByThreadId+0x14:
+00007ff8`f1983cb4 c3              ret
+0:000> .time
+Debug session time: Tue Jul 21 23:48:46.705 2026 (UTC + 9:00)
+System Uptime: 0 days 6:07:11.437
+Process Uptime: 0 days 0:02:41.544
+  Kernel time: 0 days 0:00:48.468
+  User time: 0 days 0:00:34.609
+0:000> !runaway
+ User Mode Time
+  Thread       Time
+   32:3124     0 days 0:00:08.296
+    0:2b7c     0 days 0:00:04.625
+    8:5240     0 days 0:00:02.187
+   16:8e4c     0 days 0:00:01.578
+   10:7844     0 days 0:00:01.578
+   24:93ec     0 days 0:00:01.437
+   29:1bcc     0 days 0:00:01.078
+   25:8f58     0 days 0:00:01.062
+   13:4084     0 days 0:00:01.031
+   28:8ac4     0 days 0:00:00.937
+   23:5080     0 days 0:00:00.890
+   18:6644     0 days 0:00:00.890
+   27:8b80     0 days 0:00:00.781
+   20:17f0     0 days 0:00:00.750
+   22:9370     0 days 0:00:00.718
+   14:8eb8     0 days 0:00:00.687
+   17:2e04     0 days 0:00:00.640
+   21:7e4c     0 days 0:00:00.625
+   12:41d8     0 days 0:00:00.625
+   31:92ac     0 days 0:00:00.593
+   15:77bc     0 days 0:00:00.593
+   30:119c     0 days 0:00:00.578
+    9:aa4      0 days 0:00:00.578
+   19:8808     0 days 0:00:00.562
+   26:83e4     0 days 0:00:00.546
+   11:6fe8     0 days 0:00:00.453
+    7:3c84     0 days 0:00:00.250
+   33:3b50     0 days 0:00:00.000
+    6:1cb4     0 days 0:00:00.000
+    5:8df4     0 days 0:00:00.000
+    4:8dc0     0 days 0:00:00.000
+    3:5358     0 days 0:00:00.000
+    2:507c     0 days 0:00:00.000
+    1:92cc     0 days 0:00:00.000
+0:000> ~*kn 80
+
+.  0  Id: 4388.2b7c Suspend: 1 Teb: 00000091`c4526000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c4f8e438 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`c4f8e440 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`c4f8e4e0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+*** WARNING: Unable to verify checksum for D:\llvm-rnd\build\bin\lldb-dap.exe
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`c4f8e520 00007ff6`af1b640b     MSVCP140!_Cnd_wait+0x2a
+06 00000091`c4f8e550 00007ff6`af15894b     lldb_dap+0x6640b
+07 00000091`c4f8e700 00007ff6`af23781c     lldb_dap+0x894b
+08 00000091`c4f8fdf0 00007ff8`f099e957     lldb_dap+0xe781c
+09 00000091`c4f8fe30 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`c4f8fe60 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   1  Id: 4388.92cc Suspend: 1 Teb: 00000091`c452e000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c75cf718 00007ff8`eea5c11f     ntdll!NtWaitForSingleObject+0x14
+01 00000091`c75cf720 00007ff6`af225eae     KERNELBASE!WaitForSingleObjectEx+0xaf
+02 00000091`c75cf7c0 00007ff6`af22aa3e     lldb_dap+0xd5eae
+03 00000091`c75cf7f0 00007ff8`ef29cd30     lldb_dap+0xdaa3e
+04 00000091`c75cf870 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+05 00000091`c75cf8a0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+06 00000091`c75cf8d0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   2  Id: 4388.507c Suspend: 1 Teb: 00000091`c4530000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c7f5fb48 00007ff8`f18efa44     ntdll!NtDelayExecution+0x14
+01 00000091`c7f5fb50 00007ff8`eea828d1     ntdll!RtlDelayExecution+0x34
+02 00000091`c7f5fb80 00007ff6`af191120     KERNELBASE!SleepEx+0x91
+03 00000091`c7f5fc10 00007ff8`ef29cd30     lldb_dap+0x41120
+04 00000091`c7f5fc90 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+05 00000091`c7f5fcc0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+06 00000091`c7f5fcf0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   3  Id: 4388.5358 Suspend: 1 Teb: 00000091`c4532000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c88eeb48 00007ff8`eea62d9d     ntdll!NtReadFile+0x14
+01 00000091`c88eeb50 00007ff8`ef28e33c     KERNELBASE!ReadFile+0x8d
+02 00000091`c88eebc0 00007ff8`ef277c23     ucrtbase!_read_nolock+0x12c
+03 00000091`c88eec60 00007ff6`af190804     ucrtbase!_read+0xb3
+04 00000091`c88eeca0 00007ff8`ef29cd30     lldb_dap+0x40804
+05 00000091`c88efcf0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+06 00000091`c88efd20 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+07 00000091`c88efd50 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   4  Id: 4388.8dc0 Suspend: 1 Teb: 00000091`c4534000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c927e758 00007ff8`eea62d9d     ntdll!NtReadFile+0x14
+01 00000091`c927e760 00007ff8`ef28e33c     KERNELBASE!ReadFile+0x8d
+02 00000091`c927e7d0 00007ff8`ef277c23     ucrtbase!_read_nolock+0x12c
+03 00000091`c927e870 00007ff6`af190804     ucrtbase!_read+0xb3
+04 00000091`c927e8b0 00007ff8`ef29cd30     lldb_dap+0x40804
+05 00000091`c927f900 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+06 00000091`c927f930 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+07 00000091`c927f960 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   5  Id: 4388.8df4 Suspend: 1 Teb: 00000091`c4536000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`c9c0f7d8 00007ff8`eea629f3     ntdll!NtWaitForMultipleObjects+0x14
+01 00000091`c9c0f7e0 00007ff6`af222845     KERNELBASE!WaitForMultipleObjectsEx+0x123
+02 00000091`c9c0fad0 00007ff6`af222f4d     lldb_dap+0xd2845
+03 00000091`c9c0fbb0 00007ff6`af1bde80     lldb_dap+0xd2f4d
+04 00000091`c9c0fc60 00007ff6`af196bf2     lldb_dap+0x6de80
+05 00000091`c9c0fdc0 00007ff8`ef29cd30     lldb_dap+0x46bf2
+06 00000091`c9c0fdf0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+07 00000091`c9c0fe20 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+08 00000091`c9c0fe50 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   6  Id: 4388.1cb4 Suspend: 1 Teb: 00000091`c4538000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`ca59f808 00007ff8`eea62e3a     ntdll!NtReadFile+0x14
+01 00000091`ca59f810 00007ff6`af2222fa     KERNELBASE!ReadFile+0x12a
+02 00000091`ca59f880 00007ff6`af221b02     lldb_dap+0xd22fa
+03 00000091`ca59f8d0 00007ff8`ef29cd30     lldb_dap+0xd1b02
+04 00000091`ca59f900 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+05 00000091`ca59f930 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+06 00000091`ca59f960 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   7  Id: 4388.3c84 Suspend: 1 Teb: 00000091`c453a000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`caf2f258 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`caf2f260 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`caf2f300 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+*** WARNING: Unable to verify checksum for D:\llvm-rnd\build\bin\liblldb.dll
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`caf2f340 00007fff`a36ba5b6     MSVCP140!_Cnd_wait+0x2a
+06 00000091`caf2f370 00007fff`a36ba3ea     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x288be6
+07 00000091`caf2f470 00007fff`a3374f4c     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x288a1a
+08 00000091`caf2f4b0 00007ff6`af1c18c4     liblldb!lldb::SBListener::WaitForEvent+0x1dc
+09 00000091`caf2f5b0 00007ff6`af18edc7     lldb_dap+0x718c4
+0a 00000091`caf2f740 00007ff8`ef29cd30     lldb_dap+0x3edc7
+0b 00000091`caf2f7c0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+0c 00000091`caf2f7f0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0d 00000091`caf2f820 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   8  Id: 4388.5240 Suspend: 1 Teb: 00000091`c453c000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cb8bfbb8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cb8bfbc0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cb8bfc60 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cb8bfca0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cb8bfcd0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cb8bfd90 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cb8bfe30 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cb8bfe60 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cb8bfe90 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+   9  Id: 4388.aa4 Suspend: 1 Teb: 00000091`c453e000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cc24f868 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cc24f870 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cc24f910 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cc24f950 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cc24f980 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cc24fa40 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cc24fae0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cc24fb10 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cc24fb40 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  10  Id: 4388.7844 Suspend: 1 Teb: 00000091`c4540000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`ccbdfa38 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`ccbdfa40 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`ccbdfae0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`ccbdfb20 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`ccbdfb50 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`ccbdfc10 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`ccbdfcb0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`ccbdfce0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`ccbdfd10 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  11  Id: 4388.6fe8 Suspend: 1 Teb: 00000091`c4542000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cd56fcb8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cd56fcc0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cd56fd60 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cd56fda0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cd56fdd0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cd56fe90 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cd56ff30 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cd56ff60 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cd56ff90 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  12  Id: 4388.41d8 Suspend: 1 Teb: 00000091`c4544000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cdeffa58 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cdeffa60 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cdeffb00 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cdeffb40 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cdeffb70 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cdeffc30 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cdeffcd0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cdeffd00 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cdeffd30 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  13  Id: 4388.4084 Suspend: 1 Teb: 00000091`c4546000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`ce88fae8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`ce88faf0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`ce88fb90 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`ce88fbd0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`ce88fc00 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`ce88fcc0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`ce88fd60 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`ce88fd90 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`ce88fdc0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  14  Id: 4388.8eb8 Suspend: 1 Teb: 00000091`c4548000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cf21f788 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cf21f790 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cf21f830 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cf21f870 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cf21f8a0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cf21f960 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cf21fa00 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cf21fa30 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cf21fa60 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  15  Id: 4388.77bc Suspend: 1 Teb: 00000091`c454a000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`cfbaf928 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`cfbaf930 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`cfbaf9d0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`cfbafa10 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`cfbafa40 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`cfbafb00 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`cfbafba0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`cfbafbd0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`cfbafc00 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  16  Id: 4388.8e4c Suspend: 1 Teb: 00000091`c454c000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d053f6c8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d053f6d0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d053f770 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d053f7b0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d053f7e0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d053f8a0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d053f940 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d053f970 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d053f9a0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  17  Id: 4388.2e04 Suspend: 1 Teb: 00000091`c454e000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d0ecf518 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d0ecf520 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d0ecf5c0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d0ecf600 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d0ecf630 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d0ecf6f0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d0ecf790 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d0ecf7c0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d0ecf7f0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  18  Id: 4388.6644 Suspend: 1 Teb: 00000091`c4550000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d185faf8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d185fb00 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d185fba0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d185fbe0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d185fc10 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d185fcd0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d185fd70 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d185fda0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d185fdd0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  19  Id: 4388.8808 Suspend: 1 Teb: 00000091`c4552000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d21ef9f8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d21efa00 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d21efaa0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d21efae0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d21efb10 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d21efbd0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d21efc70 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d21efca0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d21efcd0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  20  Id: 4388.17f0 Suspend: 1 Teb: 00000091`c4554000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d2b7f548 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d2b7f550 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d2b7f5f0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d2b7f630 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d2b7f660 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d2b7f720 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d2b7f7c0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d2b7f7f0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d2b7f820 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  21  Id: 4388.7e4c Suspend: 1 Teb: 00000091`c4556000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d350f768 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d350f770 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d350f810 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d350f850 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d350f880 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d350f940 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d350f9e0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d350fa10 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d350fa40 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  22  Id: 4388.9370 Suspend: 1 Teb: 00000091`c4558000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d3e9fa08 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d3e9fa10 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d3e9fab0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d3e9faf0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d3e9fb20 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d3e9fbe0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d3e9fc80 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d3e9fcb0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d3e9fce0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  23  Id: 4388.5080 Suspend: 1 Teb: 00000091`c455a000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d482fb38 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d482fb40 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d482fbe0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d482fc20 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d482fc50 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d482fd10 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d482fdb0 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d482fde0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d482fe10 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  24  Id: 4388.93ec Suspend: 1 Teb: 00000091`c455c000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d51bf5d8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d51bf5e0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d51bf680 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d51bf6c0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d51bf6f0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d51bf7b0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d51bf850 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d51bf880 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d51bf8b0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  25  Id: 4388.8f58 Suspend: 1 Teb: 00000091`c455e000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d5b4fca8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d5b4fcb0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d5b4fd50 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d5b4fd90 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d5b4fdc0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d5b4fe80 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d5b4ff20 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d5b4ff50 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d5b4ff80 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  26  Id: 4388.83e4 Suspend: 1 Teb: 00000091`c4560000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d64df9f8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d64dfa00 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d64dfaa0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d64dfae0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d64dfb10 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d64dfbd0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d64dfc70 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d64dfca0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d64dfcd0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  27  Id: 4388.8b80 Suspend: 1 Teb: 00000091`c4562000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d6e6f808 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d6e6f810 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d6e6f8b0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d6e6f8f0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d6e6f920 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d6e6f9e0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d6e6fa80 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d6e6fab0 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d6e6fae0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  28  Id: 4388.8ac4 Suspend: 1 Teb: 00000091`c4564000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d77ffbc8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d77ffbd0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d77ffc70 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d77ffcb0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d77ffce0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d77ffda0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d77ffe40 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d77ffe70 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d77ffea0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  29  Id: 4388.1bcc Suspend: 1 Teb: 00000091`c4566000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d818f4d8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d818f4e0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d818f580 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d818f5c0 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d818f5f0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d818f6b0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d818f750 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d818f780 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d818f7b0 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  30  Id: 4388.119c Suspend: 1 Teb: 00000091`c4568000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d8b1f898 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d8b1f8a0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d8b1f940 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d8b1f980 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d8b1f9b0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d8b1fa70 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d8b1fb10 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d8b1fb40 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d8b1fb70 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  31  Id: 4388.92ac Suspend: 1 Teb: 00000091`c456a000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d94af7a8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`d94af7b0 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`d94af850 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`d94af890 00007fff`a3aca6c9     MSVCP140!_Cnd_wait+0x2a
+06 00000091`d94af8c0 00007fff`a3ac9b19     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698cf9
+07 00000091`d94af980 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x698149
+08 00000091`d94afa20 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+09 00000091`d94afa50 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0a 00000091`d94afa80 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  32  Id: 4388.3124 Suspend: 1 Teb: 00000091`c456c000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`d9e3f8a8 00007ff8`eeb3ff9b     ntdll!NtWaitForDebugEvent+0x14
+01 00000091`d9e3f8b0 00007fff`a3909589     KERNELBASE!WaitForDebugEventWorker+0x73
+02 00000091`d9e3f9c0 00007fff`a390a63f     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x4d7bb9
+03 00000091`d9e3fd50 00007fff`a3528bce     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x4d8c6f
+04 00000091`d9e3fe90 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0xf71fe
+05 00000091`d9e3ff10 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+06 00000091`d9e3ff40 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+07 00000091`d9e3ff70 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+
+  33  Id: 4388.3b50 Suspend: 1 Teb: 00000091`c456e000 Unfrozen
+ # Child-SP          RetAddr               Call Site
+00 00000091`da7cf7f8 00007ff8`f187fc6e     ntdll!NtWaitForAlertByThreadId+0x14
+01 00000091`da7cf800 00007ff8`eea62cd8     ntdll!RtlSleepConditionVariableSRW+0x1de
+02 00000091`da7cf8a0 00007ff8`cac276ea     KERNELBASE!SleepConditionVariableSRW+0x38
+03 (Inline Function) --------`--------     MSVCP140!_Primitive_wait_for+0x17
+04 (Inline Function) --------`--------     MSVCP140!_Primitive_wait+0x17
+05 00000091`da7cf8e0 00007fff`a36ba5b6     MSVCP140!_Cnd_wait+0x2a
+06 00000091`da7cf910 00007fff`a36ba3ea     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x288be6
+07 00000091`da7cfa10 00007fff`a3628d75     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x288a1a
+08 00000091`da7cfa50 00007fff`a3528bce     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0x1f73a5
+09 00000091`da7cfca0 00007ff8`ef29cd30     liblldb!lldb::SBWatchpointOptions::SetWatchpointTypeWrite+0xf71fe
+0a 00000091`da7cfd20 00007ff8`f099e957     ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x30
+0b 00000091`da7cfd50 00007ff8`f18cad6c     KERNEL32!BaseThreadInitThunk+0x17
+0c 00000091`da7cfd80 00000000`00000000     ntdll!RtlUserThreadStart+0x2c
+0:000> qd
+quit:
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Users\user\ade-poc\debuggers\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'

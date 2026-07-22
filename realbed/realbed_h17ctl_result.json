@@ -1,0 +1,85 @@
+{
+  "gate": "H17-CTL-no-lldb-control",
+  "control_for": "H17 20.2s tick stall attribution",
+  "no_debugger": true,
+  "guard_gb": 2.0,
+  "prefixed_decision": {
+    "~20s+_and_stuck_at_niagara": "Niagara-open-itself blocks game thread (debugger-independent; H17 no-incident holds, surface shrinks)",
+    "<5s_and_scenarios_proceed": "lldb-induced stall (boundary data; conditional-reason holds + upstream candidate)"
+  },
+  "evidence": {
+    "launched_pid": 38108,
+    "tick_at_boot_wait_end": 6,
+    "t_boot_ticking_s": 44.7,
+    "ticks_during_settle": 23,
+    "free_ticking_before_flag": true,
+    "tick_at_flag": 29,
+    "editor_rss_at_flag_gb": 3.45,
+    "max_tick_stall_s": 4.4,
+    "max_stall_onset_tick": 49,
+    "max_stall_recovered": true,
+    "final_tick": 269,
+    "tick_growth_during_scenarios": 240,
+    "tick_growth_last_30s": 38,
+    "driver_status": [
+      "1784657993.4 H17 driver registered (waiting for attach_done.flag)",
+      "1784658013.7 ATTACH_DETECTED scenarios begin",
+      "1784658017.2 open_H17_Niagara ACTION_OK (create+open_editor)",
+      "1784658029.6 open_blueprint ACTION_OK",
+      "1784658039.0 full_play ACTION_OK (console PlayInEditor)",
+      "1784658069.0 pie_stop OK (editor_request_end_play)",
+      "1784658074.0 pie_simulate ACTION_OK",
+      "1784658104.0 pie_stop OK (editor_request_end_play)",
+      "1784658112.0 ALL_SCENARIOS_DONE"
+    ],
+    "scenarios_reached": {
+      "niagara": true,
+      "blueprint": true,
+      "full_play": true,
+      "pie": true,
+      "all_done": true
+    },
+    "niagara_open_after_flag_s": 3.5,
+    "editor_alive_at_end": true,
+    "min_avail_phys_gb": 13.06,
+    "min_avail_commit_gb": 6.86,
+    "peak_editor_rss_scenarios_gb": 3.75,
+    "editor_rss_delta_gb": 0.3,
+    "guard_killed": false
+  },
+  "errors": [],
+  "self_verdict_NONBINDING": "LLDB-INDUCED — 대조 무stall+드라이버 진행, H17 stall 은 lldb-유발(경계데이터·업스트림 후보)",
+  "summary": {
+    "max_tick_stall_s": 4.4,
+    "max_stall_recovered": true,
+    "tick_at_flag": 29,
+    "final_tick": 269,
+    "tick_growth_during_scenarios": 240,
+    "tick_growth_last_30s": 38,
+    "scenarios_reached": {
+      "niagara": true,
+      "blueprint": true,
+      "full_play": true,
+      "pie": true,
+      "all_done": true
+    },
+    "niagara_open_after_flag_s": 3.5,
+    "editor_alive_at_end": true,
+    "editor_rss_delta_gb": 0.3,
+    "min_avail_phys_gb": 13.06,
+    "guard_killed": false,
+    "free_ticking_before_flag": true,
+    "self_verdict_NONBINDING": "LLDB-INDUCED — 대조 무stall+드라이버 진행, H17 stall 은 lldb-유발(경계데이터·업스트림 후보)",
+    "driver_status": [
+      "1784657993.4 H17 driver registered (waiting for attach_done.flag)",
+      "1784658013.7 ATTACH_DETECTED scenarios begin",
+      "1784658017.2 open_H17_Niagara ACTION_OK (create+open_editor)",
+      "1784658029.6 open_blueprint ACTION_OK",
+      "1784658039.0 full_play ACTION_OK (console PlayInEditor)",
+      "1784658069.0 pie_stop OK (editor_request_end_play)",
+      "1784658074.0 pie_simulate ACTION_OK",
+      "1784658104.0 pie_stop OK (editor_request_end_play)",
+      "1784658112.0 ALL_SCENARIOS_DONE"
+    ]
+  }
+}

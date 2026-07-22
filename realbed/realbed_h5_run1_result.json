@@ -1,0 +1,101 @@
+{
+  "gate": "H5-attach-gui",
+  "adapter": "lldb-dap",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "program": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "bp_line": 55,
+  "checks": {
+    "attached": {
+      "pass": false,
+      "detail": ""
+    },
+    "bp_hit": {
+      "pass": false,
+      "detail": ""
+    },
+    "stack_names": {
+      "pass": false,
+      "detail": ""
+    },
+    "locals_readable": {
+      "pass": false,
+      "detail": ""
+    },
+    "step_advances": {
+      "pass": false,
+      "detail": ""
+    },
+    "survives_detach": {
+      "pass": false,
+      "detail": ""
+    }
+  },
+  "render": {},
+  "evidence": {
+    "launched_pid": 18824,
+    "ticking": true,
+    "ticking_at_s": 16.1,
+    "editor_rss_preattach_gb": 3.46,
+    "avail_preattach_gb": 9.05,
+    "initCommands": [
+      "settings set symbols.load-on-demand true",
+      "settings set symbols.enable-external-lookup false",
+      "settings set target.preload-symbols false"
+    ],
+    "attach_start_s": 81.3,
+    "lldbdap_stderr_tail": "",
+    "min_avail_phys_gb": 3.92,
+    "min_avail_commit_gb": 2.39,
+    "max_load_pct": 87,
+    "peak_lldb_rss_gb": 6.0,
+    "peak_editor_rss_gb": 3.46,
+    "last_rows": [
+      {
+        "t_s": 156.9,
+        "phase": "attaching",
+        "load_pct": 85,
+        "avail_phys_gb": 4.66,
+        "avail_commit_gb": 3.1,
+        "editor_rss_gb": 3.45,
+        "lldb_rss_gb": 5.24
+      },
+      {
+        "t_s": 162.1,
+        "phase": "attaching",
+        "load_pct": 86,
+        "avail_phys_gb": 4.43,
+        "avail_commit_gb": 2.85,
+        "editor_rss_gb": 3.45,
+        "lldb_rss_gb": 5.47
+      },
+      {
+        "t_s": 167.4,
+        "phase": "attaching",
+        "load_pct": 87,
+        "avail_phys_gb": 4.12,
+        "avail_commit_gb": 2.65,
+        "editor_rss_gb": 3.45,
+        "lldb_rss_gb": 5.77
+      },
+      {
+        "t_s": 172.6,
+        "phase": "attaching",
+        "load_pct": 87,
+        "avail_phys_gb": 3.92,
+        "avail_commit_gb": 2.44,
+        "editor_rss_gb": 3.45,
+        "lldb_rss_gb": 6.0
+      }
+    ],
+    "guard_killed": true,
+    "sample_count": 34
+  },
+  "errors": [
+    "TimeoutError: adapter died"
+  ],
+  "summary": {
+    "checks_passed": 0,
+    "checks_total": 6,
+    "verdict": "FAIL"
+  }
+}

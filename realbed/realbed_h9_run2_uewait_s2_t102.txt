@@ -1,0 +1,16 @@
+﻿=== t=102s UE-Cmd WaitReason (snap 2) ===
+珥??ㅻ젅??68
+--- ThreadState=Wait: WaitReason 遺꾪빐 ---
+
+Name           Count
+----           -----
+UserRequest       48
+ExecutionDelay    10
+EventPairLow       7
+Unknown            2
+Executive          1
+
+
+
+--- ThreadState != Wait ---
+

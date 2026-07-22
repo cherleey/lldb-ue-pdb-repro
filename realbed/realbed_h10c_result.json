@@ -1,0 +1,71 @@
+{
+  "gate": "H10c-detach-attribution",
+  "questions": {
+    "Q1_hang_vs_slow": "정상 detach: 0.1s (≤30s)",
+    "Q2_int3_restored": "AMBIGUOUS — alive=True tick_adv=True crashrep=True (재조사)"
+  },
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 55,
+  "evidence": {
+    "launched_pid": 9108,
+    "ticking_preattach": true,
+    "attach_duration_s": 81.2,
+    "bp_hit": true,
+    "bp_stack_top": "bool FAdePocModule::TickProbe(float)",
+    "tick_count_before_disconnect": 28,
+    "editor_rss_before_gb": 3.44,
+    "disconnect_success": true,
+    "disconnect_duration_s": 0.1,
+    "lldbdap_alive_after_disconnect": true,
+    "post_detach_obs": [
+      {
+        "dt_s": 0.0,
+        "editor_alive": true,
+        "tick_count": 31,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      },
+      {
+        "dt_s": 5.3,
+        "editor_alive": true,
+        "tick_count": 39,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      },
+      {
+        "dt_s": 10.6,
+        "editor_alive": true,
+        "tick_count": 47,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      },
+      {
+        "dt_s": 15.9,
+        "editor_alive": true,
+        "tick_count": 55,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      },
+      {
+        "dt_s": 21.2,
+        "editor_alive": true,
+        "tick_count": 63,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      },
+      {
+        "dt_s": 26.5,
+        "editor_alive": true,
+        "tick_count": 71,
+        "editor_rss_gb": 3.44,
+        "crashreporter": true
+      }
+    ],
+    "tick_count_after_30s": 71,
+    "editor_alive_after_30s": true,
+    "tick_advanced_after_detach": true,
+    "crashreporter_seen": true
+  },
+  "errors": [],
+  "verdict": "부분/모호(재조사): disconnect 0.1s 완료, 그러나 생존/tick 신호 불일치"
+}

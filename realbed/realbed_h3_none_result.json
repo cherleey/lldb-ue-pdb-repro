@@ -1,0 +1,61 @@
+{
+  "tag": "realbed_h3_none",
+  "settings": [
+    "settings set symbols.load-on-demand true"
+  ],
+  "bp_line": 55,
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "outcome": "NO_BP_PLATEAU",
+  "seconds": 204.1,
+  "checks": {},
+  "evidence": {
+    "reached_initialized_s": 4.1,
+    "min_avail_phys_gb": 14.25,
+    "min_avail_pagefile_gb": 13.2,
+    "max_load_pct": 55,
+    "last_rows": [
+      {
+        "t_s": 186.6,
+        "load_pct": 55,
+        "avail_phys_gb": 14.28,
+        "avail_pagefile_gb": 13.26,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 3.55
+      },
+      {
+        "t_s": 191.8,
+        "load_pct": 55,
+        "avail_phys_gb": 14.28,
+        "avail_pagefile_gb": 13.26,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 3.55
+      },
+      {
+        "t_s": 196.9,
+        "load_pct": 55,
+        "avail_phys_gb": 14.28,
+        "avail_pagefile_gb": 13.26,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 3.55
+      },
+      {
+        "t_s": 202.1,
+        "load_pct": 55,
+        "avail_phys_gb": 14.27,
+        "avail_pagefile_gb": 13.25,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 3.55
+      }
+    ],
+    "peak_lldbdap_rss_gb": 3.55,
+    "peak_ue_rss_gb": 1.49,
+    "steady_lldbdap_rss_gb": 3.55,
+    "sample_count": 40,
+    "guard_killed": false
+  },
+  "errors": []
+}

@@ -1,0 +1,292 @@
+diff --git a/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.cpp b/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.cpp
+index ea778fc6c..b2a39d234 100644
+--- a/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.cpp
++++ b/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.cpp
+@@ -45,20 +45,50 @@ PdbIndex::create(llvm::pdb::PDBFile *file) {
+ 
+   std::unique_ptr<PdbIndex> result(new PdbIndex());
+   ASSIGN_PTR_OR_RETURN(result->m_dbi, file->getPDBDbiStream());
+-  ASSIGN_PTR_OR_RETURN(result->m_tpi, file->getPDBTpiStream());
+-  ASSIGN_PTR_OR_RETURN(result->m_ipi, file->getPDBIpiStream());
+   ASSIGN_PTR_OR_RETURN(result->m_info, file->getPDBInfoStream());
+   ASSIGN_PTR_OR_RETURN(result->m_publics, file->getPDBPublicsStream());
+   ASSIGN_PTR_OR_RETURN(result->m_globals, file->getPDBGlobalsStream());
+   ASSIGN_PTR_OR_RETURN(result->m_symrecords, file->getPDBSymbolStream());
+ 
+-  result->m_tpi->buildHashMap();
++  // The TPI/IPI (type) streams — usually the largest streams of a big PDB —
++  // are materialized lazily in tpi()/ipi(); symtab-only consumers (e.g.
++  // AddSymbols from the publics stream) never pay for them.
+ 
+   result->m_file = file;
+ 
+   return std::move(result);
+ }
+ 
++llvm::pdb::TpiStream &PdbIndex::tpi() {
++  // Symbol parsing can run on multiple threads; materialize exactly once.
++  // Stream *presence* is validated during abilities probing, so a failure
++  // here means a corrupt stream in a PDB we already committed to — callers
++  // hold references, so the only honest exits are success or fatal (the
++  // pre-lazy behavior rejected such a PDB wholesale in create()).
++  llvm::call_once(m_tpi_once, [this] {
++    auto expected_tpi = m_file->getPDBTpiStream();
++    if (!expected_tpi) {
++      llvm::consumeError(expected_tpi.takeError());
++      llvm::report_fatal_error("PdbIndex: failed to load TPI stream");
++    }
++    m_tpi = &*expected_tpi;
++    m_tpi->buildHashMap();
++  });
++  return *m_tpi;
++}
++
++llvm::pdb::TpiStream &PdbIndex::ipi() {
++  llvm::call_once(m_ipi_once, [this] {
++    auto expected_ipi = m_file->getPDBIpiStream();
++    if (!expected_ipi) {
++      llvm::consumeError(expected_ipi.takeError());
++      llvm::report_fatal_error("PdbIndex: failed to load IPI stream");
++    }
++    m_ipi = &*expected_ipi;
++  });
++  return *m_ipi;
++}
++
+ lldb::addr_t PdbIndex::MakeVirtualAddress(uint16_t segment,
+                                           uint32_t offset) const {
+   uint32_t max_section = dbi().getSectionHeaders().size();
+diff --git a/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.h b/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.h
+index 796aa4c8d..2a350d82f 100644
+--- a/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.h
++++ b/lldb/source/Plugins/SymbolFile/NativePDB/PdbIndex.h
+@@ -13,6 +13,7 @@
+ #include "llvm/ADT/IntervalMap.h"
+ #include "llvm/DebugInfo/PDB/Native/PDBFile.h"
+ #include "llvm/DebugInfo/PDB/PDBTypes.h"
++#include "llvm/Support/Threading.h"
+ 
+ #include "CompileUnitIndex.h"
+ #include "PdbSymUid.h"
+@@ -63,6 +64,8 @@ class PdbIndex {
+   /// the other way around.
+   llvm::pdb::TpiStream *m_tpi = nullptr;
+   llvm::pdb::TpiStream *m_ipi = nullptr;
++  llvm::once_flag m_tpi_once;
++  llvm::once_flag m_ipi_once;
+ 
+   /// This is called the "PDB Stream" in the Microsoft reference implementation.
+   /// It contains information about the structure of the file, as well as fields
+@@ -121,11 +124,19 @@ public:
+   llvm::pdb::DbiStream &dbi() { return *m_dbi; }
+   const llvm::pdb::DbiStream &dbi() const { return *m_dbi; }
+ 
+-  llvm::pdb::TpiStream &tpi() { return *m_tpi; }
+-  const llvm::pdb::TpiStream &tpi() const { return *m_tpi; }
+-
+-  llvm::pdb::TpiStream &ipi() { return *m_ipi; }
+-  const llvm::pdb::TpiStream &ipi() const { return *m_ipi; }
++  /// The TPI/IPI (type) streams are the largest streams of a big PDB and are
++  /// only needed once debug info (types) is actually consumed — symtab
++  /// construction from publics does not touch them. They are therefore
++  /// materialized lazily on first access rather than in create().
++  llvm::pdb::TpiStream &tpi();
++  const llvm::pdb::TpiStream &tpi() const {
++    return const_cast<PdbIndex *>(this)->tpi();
++  }
++
++  llvm::pdb::TpiStream &ipi();
++  const llvm::pdb::TpiStream &ipi() const {
++    return const_cast<PdbIndex *>(this)->ipi();
++  }
+ 
+   llvm::pdb::InfoStream &info() { return *m_info; }
+   const llvm::pdb::InfoStream &info() const { return *m_info; }
+diff --git a/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.cpp b/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.cpp
+index 88e42cbd1..b77456190 100644
+--- a/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.cpp
++++ b/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.cpp
+@@ -33,6 +33,7 @@
+ #include "llvm/DebugInfo/CodeView/SymbolDeserializer.h"
+ #include "llvm/DebugInfo/CodeView/SymbolRecordHelpers.h"
+ #include "llvm/DebugInfo/CodeView/TypeDeserializer.h"
++#include "llvm/DebugInfo/MSF/MappedBlockStream.h"
+ #include "llvm/DebugInfo/PDB/Native/DbiStream.h"
+ #include "llvm/DebugInfo/PDB/Native/GlobalsStream.h"
+ #include "llvm/DebugInfo/PDB/Native/InfoStream.h"
+@@ -174,6 +175,34 @@ loadMatchingPDBFile(std::string exe_path, llvm::BumpPtrAllocator &allocator) {
+   return pdb;
+ }
+ 
++// Reads only the DBI stream header to answer isStripped(). Parsing the full
++// DBI stream (let alone PdbIndex::create, which also pulls in the type and
++// symbol-record streams) materializes most of a large PDB on the private
++// heap; abilities probing runs for every candidate module at attach/launch,
++// so it must stay O(header).
++static std::optional<bool> IsDbiStripped(llvm::pdb::PDBFile &pdb) {
++  using namespace llvm::pdb;
++  if (!pdb.hasPDBDbiStream())
++    return std::nullopt;
++  auto stream_or_err = pdb.safelyCreateIndexedStream(
++      static_cast<uint32_t>(SpecialStream::StreamDBI));
++  if (!stream_or_err) {
++    llvm::consumeError(stream_or_err.takeError());
++    return std::nullopt;
++  }
++  std::unique_ptr<llvm::msf::MappedBlockStream> stream =
++      std::move(*stream_or_err);
++  if (stream->getLength() < sizeof(DbiStreamHeader))
++    return std::nullopt;
++  llvm::BinaryStreamReader reader(*stream);
++  const DbiStreamHeader *header = nullptr;
++  if (auto ec = reader.readObject(header)) {
++    llvm::consumeError(std::move(ec));
++    return std::nullopt;
++  }
++  return (header->Flags & DbiFlags::FlagStrippedMask) != 0;
++}
++
+ static bool IsFunctionPrologue(const CompilandIndexItem &cci,
+                                lldb::addr_t addr) {
+   // FIXME: Implement this.
+@@ -384,7 +413,7 @@ uint32_t SymbolFileNativePDB::CalculateAbilities() {
+   if (!m_objfile_sp)
+     return 0;
+ 
+-  if (!m_index) {
++  if (!m_pdb_file) {
+     // Lazily load and match the PDB file, but only do this once.
+     PDBFile *pdb_file;
+     if (auto *pdb = llvm::dyn_cast<ObjectFilePDB>(m_objfile_sp.get())) {
+@@ -398,26 +427,53 @@ uint32_t SymbolFileNativePDB::CalculateAbilities() {
+     if (!pdb_file)
+       return 0;
+ 
+-    auto expected_index = PdbIndex::create(pdb_file);
+-    if (!expected_index) {
+-      llvm::consumeError(expected_index.takeError());
+-      return 0;
+-    }
+-    m_index = std::move(*expected_index);
++    m_pdb_file = pdb_file;
+   }
+-  if (!m_index)
+-    return 0;
+ 
+   // We don't especially have to be precise here.  We only distinguish between
+-  // stripped and not stripped.
+-  abilities = kAllAbilities;
++  // stripped and not stripped. Building the PdbIndex here would eagerly parse
++  // the type and symbol-record streams of every candidate module, so the
++  // stripped check reads just the DBI stream header instead — the index is
++  // built on demand in GetOrCreateIndex().
++  //
++  // PdbIndex::create requires the DBI/TPI/IPI streams; reject PDBs lacking
++  // them here so an unusable PDB does not win plugin selection only to fail
++  // when the index is materialized later.
++  if (!m_pdb_file->hasPDBTpiStream() || !m_pdb_file->hasPDBIpiStream())
++    return 0;
+ 
+-  if (m_index->dbi().isStripped())
++  std::optional<bool> stripped = IsDbiStripped(*m_pdb_file);
++  if (!stripped)
++    return 0;
++
++  abilities = kAllAbilities;
++  if (*stripped)
+     abilities &= ~(Blocks | LocalVariables);
+   return abilities;
+ }
+ 
++PdbIndex *SymbolFileNativePDB::GetOrCreateIndex() {
++  if (m_index)
++    return m_index.get();
++  if (!m_pdb_file)
++    return nullptr;
++
++  LLDB_LOG(GetLog(LLDBLog::Symbols), "Building PDB index for {0}",
++           m_objfile_sp->GetFileSpec().GetPath());
++
++  auto expected_index = PdbIndex::create(m_pdb_file);
++  if (!expected_index) {
++    LLDB_LOG_ERROR(GetLog(LLDBLog::Symbols), expected_index.takeError(),
++                   "Failed to build PDB index: {0}");
++    return nullptr;
++  }
++  m_index = std::move(*expected_index);
++  return m_index.get();
++}
++
+ void SymbolFileNativePDB::InitializeObject() {
++  if (!GetOrCreateIndex())
++    return;
+   m_obj_load_address = m_objfile_sp->GetModule()
+                            ->GetObjectFile()
+                            ->GetBaseAddress()
+@@ -438,6 +494,8 @@ void SymbolFileNativePDB::InitializeObject() {
+ }
+ 
+ uint32_t SymbolFileNativePDB::CalculateNumCompileUnits() {
++  if (!GetOrCreateIndex())
++    return 0;
+   const DbiModuleList &modules = m_index->dbi().modules();
+   uint32_t count = modules.getModuleCount();
+   if (count == 0)
+@@ -1157,6 +1215,11 @@ lldb::LanguageType SymbolFileNativePDB::ParseLanguage(CompileUnit &comp_unit) {
+ }
+ 
+ void SymbolFileNativePDB::AddSymbols(Symtab &symtab) {
++  // Symtab construction is reachable before InitializeObject (e.g. the
++  // on-demand wrapper serves pre-hydration lookups from the symtab), so the
++  // index must be materialized here as well.
++  if (!GetOrCreateIndex())
++    return;
+   auto *section_list =
+       m_objfile_sp->GetModule()->GetObjectFile()->GetSectionList();
+   if (!section_list)
+@@ -2533,7 +2596,11 @@ SymbolFileNativePDB::GetTypeSystemForLanguage(lldb::LanguageType language) {
+ 
+ uint64_t SymbolFileNativePDB::GetDebugInfoSize(bool load_all_debug_info) {
+   // PDB files are a separate file that contains all debug info.
+-  return m_index->pdb().getFileSize();
++  // Reachable before the index is materialized (e.g. `statistics dump` with
++  // on-demand symbol loading), so use the PDB file directly.
++  if (!m_pdb_file)
++    return 0;
++  return m_pdb_file->getFileSize();
+ }
+ 
+ void SymbolFileNativePDB::BuildParentMap() {
+diff --git a/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.h b/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.h
+index 11b982e6f..603833d85 100644
+--- a/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.h
++++ b/lldb/source/Plugins/SymbolFile/NativePDB/SymbolFileNativePDB.h
+@@ -158,8 +158,8 @@ public:
+ 
+   llvm::StringRef GetPluginName() override { return GetPluginNameStatic(); }
+ 
+-  llvm::pdb::PDBFile &GetPDBFile() { return m_index->pdb(); }
+-  const llvm::pdb::PDBFile &GetPDBFile() const { return m_index->pdb(); }
++  llvm::pdb::PDBFile &GetPDBFile() { return *m_pdb_file; }
++  const llvm::pdb::PDBFile &GetPDBFile() const { return *m_pdb_file; }
+ 
+   PdbIndex &GetIndex() { return *m_index; };
+ 
+@@ -299,7 +299,17 @@ private:
+   // pdb debug info.
+   lldb::user_id_t anonymous_id = LLDB_INVALID_UID - 1;
+ 
++  /// Builds m_index on first use. PdbIndex::create eagerly parses the DBI,
++  /// type (TPI/IPI) and symbol-record streams — for large PDBs that is most
++  /// of the file materialized on the private heap — so it must not run
++  /// during abilities probing, only when debug info is actually consumed
++  /// (InitializeObject / symtab construction).
++  PdbIndex *GetOrCreateIndex();
++
+   std::unique_ptr<llvm::pdb::PDBFile> m_file_up;
++  /// The matched PDB file (owned by m_file_up, or by the ObjectFilePDB when
++  /// the module's object file IS the PDB). Set by CalculateAbilities.
++  llvm::pdb::PDBFile *m_pdb_file = nullptr;
+   std::unique_ptr<PdbIndex> m_index;
+ 
+   llvm::DenseMap<lldb::user_id_t, lldb::VariableSP> m_global_vars;

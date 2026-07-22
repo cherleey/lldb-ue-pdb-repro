@@ -1,0 +1,206 @@
+{
+  "gate": "H5-attach-gui",
+  "adapter": "lldb-dap",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "program": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "bp_line": 55,
+  "checks": {
+    "attached": {
+      "pass": true,
+      "detail": "success=True pid=37808"
+    },
+    "bp_hit": {
+      "pass": true,
+      "detail": "reason=breakpoint"
+    },
+    "stack_names": {
+      "pass": true,
+      "detail": "TickProbe found"
+    },
+    "locals_readable": {
+      "pass": true,
+      "detail": "int=True float=True struct=True FString=True"
+    },
+    "step_advances": {
+      "pass": true,
+      "detail": "55->56"
+    },
+    "survives_detach": {
+      "pass": true,
+      "detail": "pid 37808 alive after detach = True"
+    }
+  },
+  "render": {
+    "FString_Note_native_render": true,
+    "FString_Note_native_value": "FString",
+    "struct_S_native_render": true,
+    "S_native_value": "FTickStruct"
+  },
+  "evidence": {
+    "launched_pid": 37808,
+    "ticking": true,
+    "ticking_at_s": 16.0,
+    "editor_rss_preattach_gb": 3.43,
+    "avail_preattach_gb": 9.64,
+    "initCommands": [
+      "settings set symbols.load-on-demand true",
+      "settings set symbols.enable-external-lookup false",
+      "settings set target.preload-symbols false"
+    ],
+    "attach_start_s": 81.2,
+    "setBreakpoints": [
+      {
+        "id": 1,
+        "instructionReference": "0x1C1D8FA7033",
+        "line": 55,
+        "source": {
+          "name": "AdePoc.cpp",
+          "path": "C:\Users\user\\ade-poc\\ue\\AdePoc\\Source\\AdePoc\\AdePoc.cpp"
+        },
+        "verified": true
+      }
+    ],
+    "attach_complete_s": 163.8,
+    "attach_duration_s": 82.5,
+    "attach_to_bp_s": 83.1,
+    "stack_frames": [
+      [
+        "bool FAdePocModule::TickProbe(float)",
+        55
+      ],
+      [
+        "bool TBaseRawMethodDelegateInstance<0, class FAdePocModule, bool (float), struct FDefaultDelegateUserPolicy>::Execute(float) const",
+        480
+      ],
+      [
+        "`FTSTicker::FElement::FElement'::`1'::<lambda_29_>::operator()",
+        620
+      ],
+      [
+        "FTSTicker::FElement::Fire",
+        173
+      ],
+      [
+        "void FTSTicker::Tick(float)",
+        121
+      ],
+      [
+        "void FEngineLoop::Tick(void)",
+        6103
+      ],
+      [
+        "EngineTick",
+        192
+      ],
+      [
+        "int GuardedMain(wchar_t const *)",
+        192
+      ],
+      [
+        "int GuardedMainWrapper(wchar_t const *)",
+        123
+      ],
+      [
+        "int LaunchWindowsStartup(struct HINSTANCE__*, struct HINSTANCE__*, char *, int, wchar_t const *)",
+        277
+      ]
+    ],
+    "locals_flat": [
+      {
+        "name": "this",
+        "value": "0x000001c1d79496c0",
+        "type": "FAdePocModule *"
+      },
+      {
+        "name": "DeltaTime",
+        "value": "82.520523",
+        "type": "float"
+      },
+      {
+        "name": "Doubled",
+        "value": "-1254670472",
+        "type": "int"
+      },
+      {
+        "name": "Counter",
+        "value": "104",
+        "type": "int"
+      },
+      {
+        "name": "S",
+        "value": "FTickStruct",
+        "type": "FTickStruct"
+      },
+      {
+        "name": "Note",
+        "value": "FString",
+        "type": "FString"
+      }
+    ],
+    "locals_detail": {
+      "int32_Counter": "104",
+      "int32_Doubled": "-1254670472",
+      "float_DeltaTime": "82.520523",
+      "struct_S_X": "104",
+      "struct_S_Y": "156",
+      "FString_Note_native": "FString",
+      "FString_Note_memread": "tick"
+    },
+    "step": {
+      "before": 55,
+      "after": 56
+    },
+    "min_avail_phys_gb": 3.36,
+    "min_avail_commit_gb": 2.01,
+    "max_load_pct": 89,
+    "peak_lldb_rss_gb": 6.5,
+    "peak_editor_rss_gb": 3.43,
+    "last_rows": [
+      {
+        "t_s": 156.2,
+        "phase": "attaching",
+        "load_pct": 88,
+        "avail_phys_gb": 3.72,
+        "avail_commit_gb": 2.25,
+        "editor_rss_gb": 3.42,
+        "lldb_rss_gb": 6.13
+      },
+      {
+        "t_s": 159.4,
+        "phase": "attaching",
+        "load_pct": 88,
+        "avail_phys_gb": 3.55,
+        "avail_commit_gb": 2.13,
+        "editor_rss_gb": 3.42,
+        "lldb_rss_gb": 6.3
+      },
+      {
+        "t_s": 162.6,
+        "phase": "attaching",
+        "load_pct": 89,
+        "avail_phys_gb": 3.36,
+        "avail_commit_gb": 2.01,
+        "editor_rss_gb": 3.42,
+        "lldb_rss_gb": 6.5
+      },
+      {
+        "t_s": 165.8,
+        "phase": "detach",
+        "load_pct": 75,
+        "avail_phys_gb": 7.93,
+        "avail_commit_gb": 4.32,
+        "editor_rss_gb": 3.42,
+        "lldb_rss_gb": 0.68
+      }
+    ],
+    "guard_gb": 2.0,
+    "guard_killed": false,
+    "sample_count": 53
+  },
+  "errors": [],
+  "summary": {
+    "checks_passed": 6,
+    "checks_total": 6,
+    "verdict": "PASS"
+  }
+}

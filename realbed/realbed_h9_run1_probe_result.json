@@ -1,0 +1,67 @@
+{
+  "tag": "realbed_h9_run1_probe",
+  "settings": [
+    "settings set symbols.load-on-demand true",
+    "log enable -T -f C:/Users/user/ade-poc/realbed_h9_run1_lldb.txt lldb process state thread event",
+    "log enable -T -f C:/Users/user/ade-poc/realbed_h9_run1_windows.txt windows event exception process thread break"
+  ],
+  "bp_line": 55,
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "outcome": "DIED:TimeoutError",
+  "seconds": 384.5,
+  "checks": {},
+  "evidence": {
+    "reached_initialized_s": 4.3,
+    "lldbdap_stderr_tail": "",
+    "min_avail_phys_gb": 3.77,
+    "min_avail_pagefile_gb": 1.68,
+    "max_load_pct": 88,
+    "last_rows": [
+      {
+        "t_s": 368.2,
+        "load_pct": 63,
+        "avail_phys_gb": 11.7,
+        "avail_pagefile_gb": 10.34,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 6.35
+      },
+      {
+        "t_s": 373.4,
+        "load_pct": 63,
+        "avail_phys_gb": 11.7,
+        "avail_pagefile_gb": 10.34,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 6.35
+      },
+      {
+        "t_s": 378.5,
+        "load_pct": 63,
+        "avail_phys_gb": 11.73,
+        "avail_pagefile_gb": 10.42,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 6.35
+      },
+      {
+        "t_s": 383.7,
+        "load_pct": 63,
+        "avail_phys_gb": 11.73,
+        "avail_pagefile_gb": 10.43,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.49,
+        "lldbdap_rss_gb": 6.35
+      }
+    ],
+    "peak_lldbdap_rss_gb": 6.35,
+    "peak_ue_rss_gb": 1.49,
+    "steady_lldbdap_rss_gb": 6.35,
+    "sample_count": 75,
+    "guard_gb": 2.0,
+    "guard_killed": false
+  },
+  "errors": [
+    "TimeoutError: event"
+  ]
+}

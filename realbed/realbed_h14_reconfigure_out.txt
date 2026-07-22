@@ -1,0 +1,376 @@
+﻿-- bolt project is disabled
+-- clang project is enabled
+-- clang-tools-extra project is disabled
+-- compiler-rt project is disabled
+-- cross-project-tests project is disabled
+-- libclc project is disabled
+-- lld project is disabled
+-- lldb project is enabled
+-- mlir project is disabled
+-- openmp project is disabled
+-- polly project is disabled
+-- flang project is disabled
+-- libc project is disabled
+-- Found Python3: C:/Users/user/AppData/Local/Programs/Python/Python313/python.exe (found suitable version "3.13.0", minimum required is "3.8") found components: Interpreter
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR) 
+-- Could NOT find Backtrace (missing: Backtrace_LIBRARY Backtrace_INCLUDE_DIR) 
+-- LLVM host triple: x86_64-pc-windows-msvc
+-- Native target architecture is X86
+-- Threads enabled.
+-- Doxygen disabled.
+-- Ninja version: 1.12.1
+-- Could NOT find OCaml (missing: OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+-- OCaml bindings disabled.
+-- LLVM default target triple: x86_64-pc-windows-msvc
+-- Targeting X86
+-- Clang version: 22.1.8
+-- Could NOT find Perl (missing: PERL_EXECUTABLE) 
+-- Found Python3: C:/Users/user/AppData/Local/Programs/Python/Python313/python.exe (found version "3.13.0") found components: Interpreter
+-- Found SWIG: C:/Users/user/ade-poc/swigwin-4.3.1/swig.exe (found suitable version "4.3.1", minimum required is "4")
+-- Enable SWIG to generate LLDB bindings: TRUE
+-- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+-- Enable editline support in LLDB: FALSE
+-- Could NOT find CursesAndPanel (missing: CURSES_INCLUDE_DIRS CURSES_LIBRARIES PANEL_LIBRARIES HAS_TERMINFO_SYMBOLS) 
+-- Enable curses support in LLDB: FALSE
+-- Could NOT find LibLZMA (missing: LIBLZMA_LIBRARY LIBLZMA_INCLUDE_DIR LIBLZMA_HAS_AUTO_DECODER LIBLZMA_HAS_EASY_ENCODER LIBLZMA_HAS_LZMA_PRESET) 
+-- Enable LZMA compression support in LLDB: FALSE
+-- Enable Lua scripting support in LLDB: FALSE
+-- Found Python3: C:/Users/user/AppData/Local/Programs/Python/Python313/python.exe (found version "3.13.0") found components: Interpreter Development Development.Module Development.Embed
+-- Found PythonAndSwig: C:/Users/user/AppData/Local/Programs/Python/Python313/libs/python313.lib
+-- Enable Python scripting support in LLDB: TRUE
+-- Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR) (Required is at least version "2.8")
+-- Enable Libxml 2 support in LLDB: FALSE
+-- Enable libfbsdvmcore support in LLDB: 0
+-- LLDB version: 22.1.8
+-- Skipping FreeBSDKernel plugin due to missing libfbsdvmcore
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+cmd :
+ CMak
+e War
+ning 
+at D:
+/llvm
+-rnd/
+lldb/
+test/
+CMake
+Lists
+.txt:
+240 (
+messa
+ge):
+At li
+ne:1 
+char:
+302
++ ...
+ tch 
+{} } 
+}; cm
+d /c 
+"C:\U
+sers\
+cherl
+_cad1
+xni\a
+de-po
+c\rea
+lbed_
+h14_r
+econf
+ ...
++    
+     
+     
+   ~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+~~~~~
+    +
+     
+    C
+    a
+    t
+    e
+    g
+    o
+    r
+    y
+    I
+    n
+    f
+    o
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+    :
+     
+    N
+    o
+    t
+    S
+    p
+    e
+    c
+    i
+    f
+    i
+    e
+    d
+    :
+     
+    (
+    C
+    M
+    a
+    k
+    e
+     
+    W
+    a
+    r
+    n
+    i
+    n
+    g
+     
+    a
+    .
+    .
+    .
+    :
+    2
+    4
+    0
+     
+    (
+    m
+    e
+    s
+    s
+    a
+    g
+    e
+    )
+    :
+    :
+    S
+    t
+    r
+    i
+    n
+    g
+    )
+     
+    [
+    ]
+    ,
+     
+    R
+    e
+    m
+    o
+    t
+    e
+    E
+    x
+    c
+    e
+    p
+    t
+    i
+    o
+    n
+    +
+     
+    F
+    u
+    l
+    l
+    y
+    Q
+    u
+    a
+    l
+    i
+    f
+    i
+    e
+    d
+    E
+    r
+    r
+    o
+    r
+    I
+    d
+     
+    :
+     
+    N
+    a
+    t
+    i
+    v
+    e
+    C
+    o
+    m
+    m
+    a
+    n
+    d
+    E
+    r
+    r
+    o
+    r
+ 
+  lld
+ requ
+ired 
+to te
+st LL
+DB on
+ Wind
+ows
+
+
+-- Did not find one of: gmake make
+CMake
+ Warn
+ing a
+t D:/
+llvm-
+rnd/l
+ldb/t
+est/A
+PI/CM
+akeLi
+sts.t
+xt:71
+ (mes
+sage)
+:
+  Man
+y LLD
+B API
+ test
+s req
+uire 
+a 'ma
+ke' t
+ool. 
+ Plea
+se pr
+ovide
+ it i
+n Pat
+h or
+  pas
+s via
+ LLDB
+_TEST
+_MAKE
+.
+
+
+-- Could NOT find 'dirname'
+CMake
+ Warn
+ing a
+t D:/
+llvm-
+rnd/l
+ldb/t
+est/A
+PI/CM
+akeLi
+sts.t
+xt:82
+ (mes
+sage)
+:
+  Man
+y LLD
+B API
+ test
+s req
+uire 
+the G
+NU co
+reuti
+ls to
+ols. 
+ Plea
+se ma
+ke su
+re th
+ey
+  are
+ inst
+alled
+ and 
+in PA
+TH.
+
+
+-- BugpointPasses ignored -- Loadable modules not supported on this platform.
+-- Not building llvm-mt.exe because libxml2 is not available
+-- Google Benchmark version: v0.0.0, normalized to 0.0.0
+-- Performing Test HAVE_GNU_POSIX_REGEX -- failed to compile
+-- Performing Test HAVE_POSIX_REGEX -- failed to compile
+CMake
+ Warn
+ing a
+t D:/
+llvm-
+rnd/t
+hird-
+party
+/benc
+hmark
+/CMak
+eList
+s.txt
+:319 
+(mess
+age):
+  Usi
+ng st
+d::re
+gex w
+ith e
+xcept
+ions 
+disab
+led i
+s not
+ full
+y sup
+porte
+d
+
+
+-- Performing Test HAVE_STEADY_CLOCK -- success
+-- Performing Test HAVE_PTHREAD_AFFINITY -- failed to compile
+-- Configuring done (95.2s)
+-- Generating done (22.6s)
+-- Build files have been written to: D:/llvm-rnd/build
+RECONFIGURE_EXIT=0

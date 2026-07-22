@@ -1,0 +1,49 @@
+{
+  "gate": "H14-fstring-formatter+rss-delta",
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "bp_line": 55,
+  "formatter": "C:/Program Files/Epic Games/UE_5.8/Engine/Extras/LLDBDataFormatters/UEDataFormatters_2ByteChars.py",
+  "pyoff_attach_rss_baseline_gb": 6.76,
+  "evidence": {
+    "launched_pid": 8688,
+    "attach_duration_s": 84.9,
+    "py_scripting": {
+      "ok": true,
+      "result": "PYON 42\r\n",
+      "msg": null
+    },
+    "counter_at_bp": "41",
+    "fstring_Note_before": {
+      "value": "FString",
+      "type": "FString"
+    },
+    "formatter_import": {
+      "ok": true,
+      "result": "",
+      "msg": null
+    },
+    "type_summary_has_FString": {
+      "ok": true,
+      "result": "-----------------------\nCategory: default\n-----------------------\n-----------------------\nCategory: UEDataFormatters\n-----------------------\nFString$:  (show children) ptr-match-depth=1\n      UEDataFormatters_2ByteChars.UEFStringSummaryProvider(valobj,internal_dict)\n-----------------------\nCategory: VectorTypes\n-----------------------\n-----------------------\nCategory: system\n-----------------------\n-----------------------\nCategory: cplusplus\n-----------------------\n-----------------------\nCategory: objc\n-----------------------\nCFStringRef:  ptr-match-depth=1 NSString summary provider\n__CFString:  ptr-match-depth=1 NSString summary provider\n__NSCFString:  ptr-match-depth=1 NSString summary provider\nNSCFString:  ptr-match-depth=1 NSString summary provider\n",
+      "msg": null
+    },
+    "fstring_Note_after": {
+      "value": "string=u\"tick\"",
+      "type": "FString"
+    },
+    "fstring_Note_repl": {
+      "ok": true,
+      "result": "(FString) Note = string=u\"tick\" {\n  Data = size=5 {\n    AllocatorInstance = {\n      TSizedAllocatorBase<32, TSizedHeapAllocator<32, FMemory>>::ForAnyElementType = (Data = 0x000002243d215f80)\n    }\n    ArrayNum = 5\n    ArrayMax = 5\n  }\n}\n",
+      "msg": null
+    },
+    "fstring_summarized_before": false,
+    "fstring_summarized_after": true,
+    "lldb_rss_steady_gb": 6.79,
+    "lldb_rss_delta_vs_pyoff_gb": 0.03,
+    "detach_ok": true,
+    "editor_alive_after": true,
+    "min_avail_phys_gb": 6.31
+  },
+  "errors": [],
+  "verdict": "H14 참: FString 요약 복원 — 포매터 로드 후 native 미요약→문자열 요약 전환(PYTHON=ON 실증)"
+}

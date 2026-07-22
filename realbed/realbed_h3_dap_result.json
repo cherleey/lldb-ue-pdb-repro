@@ -1,0 +1,64 @@
+{
+  "tag": "realbed_h3_dap",
+  "settings": [
+    "settings set symbols.load-on-demand true"
+  ],
+  "bp_line": 55,
+  "lldb_dap": "D:\\llvm-rnd\\build\\bin\\lldb-dap.exe",
+  "outcome": "DIED:TimeoutError",
+  "seconds": 928.3,
+  "checks": {},
+  "evidence": {
+    "reached_initialized_s": 4.7,
+    "lldbdap_stderr_tail": "",
+    "min_avail_phys_gb": 7.17,
+    "min_avail_pagefile_gb": 6.23,
+    "max_load_pct": 77,
+    "last_rows": [
+      {
+        "t_s": 912.0,
+        "load_pct": 63,
+        "avail_phys_gb": 11.55,
+        "avail_pagefile_gb": 11.28,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.48,
+        "lldbdap_rss_gb": 6.34
+      },
+      {
+        "t_s": 917.2,
+        "load_pct": 63,
+        "avail_phys_gb": 11.55,
+        "avail_pagefile_gb": 11.3,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.48,
+        "lldbdap_rss_gb": 6.34
+      },
+      {
+        "t_s": 922.4,
+        "load_pct": 63,
+        "avail_phys_gb": 11.55,
+        "avail_pagefile_gb": 11.28,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.48,
+        "lldbdap_rss_gb": 6.34
+      },
+      {
+        "t_s": 927.5,
+        "load_pct": 63,
+        "avail_phys_gb": 11.53,
+        "avail_pagefile_gb": 11.29,
+        "total_pagefile_gb": 43.42,
+        "ue_rss_gb": 1.48,
+        "lldbdap_rss_gb": 6.34
+      }
+    ],
+    "peak_lldbdap_rss_gb": 6.34,
+    "peak_ue_rss_gb": 1.48,
+    "steady_lldbdap_rss_gb": 6.34,
+    "sample_count": 180,
+    "guard_killed": false
+  },
+  "errors": [
+    "TimeoutError: event"
+  ]
+}
