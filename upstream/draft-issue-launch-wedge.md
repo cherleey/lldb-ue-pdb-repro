@@ -1,6 +1,6 @@
 <!-- DRAFT — LLVM GitHub issue (bug). Verify against the live bug template at
      https://github.com/llvm/llvm-project/issues/new/choose before filing (fields may have changed).
-     Suggested labels: lldb. Not yet filed. -->
+     Suggested labels: lldb. FILED 2026-07-22 as llvm/llvm-project#211170. -->
 
 # [lldb] Unreal Engine editor launch under lldb wedges during init on Windows (target threads self-Wait, no game tick)
 

@@ -1,6 +1,6 @@
 <!-- DRAFT — LLVM GitHub issue (crash). Verify against the live bug template at
      https://github.com/llvm/llvm-project/issues/new/choose before filing. Suggested labels: lldb,
-     crash. Similar prior reports: llvm/llvm-project#171913 (lldb-dap), #96542, #57949. Not yet filed. -->
+     crash. Similar prior reports: llvm/llvm-project#171913 (lldb-dap), #96542, #57949. FILED 2026-07-22 as llvm/llvm-project#211171. -->
 
 # [lldb] Intermittent liblldb access violation (0xC0000005) on disconnect/detach after an attached session (Windows)
 

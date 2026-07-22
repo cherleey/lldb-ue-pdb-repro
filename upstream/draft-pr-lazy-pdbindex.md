@@ -78,7 +78,7 @@ RSS difference was negligible (+0.03 GB, single-point cross-run comparison).
   editor (8–12 GB) would need the budget re-measured, and fit is not claimed there.
 - Separately, when this patched build launches the editor with LOD on, the **target deadlocks during
   init** (all target threads self-Wait, no game tick). That wedge is filed as a **separate issue**
-  (link: draft-issue-launch-wedge) and is **not actively maintained by this patch's lazy hydration at
+  (llvm/llvm-project#211170) and is **not actively maintained by this patch's lazy hydration at
   wedge time** (the lldb debug loop is idle at wedge time; n=2, 4 independent measurements). Caveats
   carried from that issue: no unpatched-LOD-on control run exists on this bed (unpatched balloons
   before reaching that stage), so this is a *mechanism refutation*, not a counterfactual proof; the
@@ -87,7 +87,7 @@ RSS difference was negligible (+0.03 GB, single-point cross-run comparison).
   a factor. The attach path does not hit this wedge and is the recommended workflow — conditionally:
   post-attach dynamic module loads, exception storms (PIE/ensure), and GUI interaction were not
   soak-tested, and an intermittent (1/8) liblldb AV on disconnect after an attached session is
-  reported separately (draft-issue-detach-av).
+  reported separately (llvm/llvm-project#211171).
 
 Links: `SUMMARY-32gbfit.md` (derivation, 64 GB bed) + `realbed/` (32 GB validation) in the
 companion repro repo: https://github.com/cherleey/lldb-ue-pdb-repro
